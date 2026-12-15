@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import "./globals.css";
-import LanguageSwitcher from "./components/LanguageSwitcher";
+import Navbar from "./components/Navbar";
+import MotionProvider from "./components/ui/MotionProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: "Amri Sabilly - Software Developer Portfolio",
-  description: "Portfolio of Amri Sabilly, a software developer specializing in modern web development with expertise in React, Next.js, TypeScript, and full-stack technologies.",
+  description:
+    "Portfolio of Amri Sabilly, a software developer specializing in modern web and mobile development with React, Next.js, Laravel, Flutter, and TypeScript.",
 };
 
 export default async function RootLayout({
@@ -31,12 +33,14 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} antialiased`}
         suppressHydrationWarning
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <LanguageSwitcher />
-          {children}
+          <MotionProvider>
+            <Navbar />
+            {children}
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

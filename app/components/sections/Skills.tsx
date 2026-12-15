@@ -1,134 +1,105 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import Container from '../ui/Container';
-import FadeIn from '../ui/FadeIn';
 import { useTranslations } from 'next-intl';
+import { FadeInView } from '../ui/MotionPrimitives';
+import Container from '../ui/Container';
 
-const skillCategories = [
-  {
-    title: 'Frontend',
-    skills: [
-      'React', 'Next.js', 'Laravel Blade','Tailwind CSS',
-      'HTML5', 'CSS3', 'JavaScript',
-    ]
-  },
-  {
-    title: 'Backend',
-    skills: [
-      'Node.js', 'Python', 'Laravel API', 'REST API', 
-    ]
-  },
-  {
-    title: 'Mobile Development',
-    skills: [
-      'Kotlin', 'Flutter', 'Dart'
-    ]
-  },
-  {
-    title: 'Tools & Technologies',
-    skills: [
-      'Git', 'VS Code', 'Figma', 'Termius', 'CI/CD'
-    ]
-  }
+const trustedOrganizations = [
+  { name: 'Naga Cargo (JNE Cargo)', type: 'Logistics' },
+  { name: 'PT Berbinar Insightful', type: 'Psychology Tech' },
+  { name: 'Himasisfo UPNYK', type: 'Community' },
+  { name: 'UPN Veteran Yogyakarta', type: 'Academic' },
+  { name: 'Alibaba Cloud', type: 'Certified' },
+  { name: 'Dicoding Indonesia', type: 'Training' },
+  { name: 'Digital Talent Scholarship', type: 'FGA Komdigi' },
+];
+
+const techChips = [
+  { name: 'React', category: 'Frontend' },
+  { name: 'Next.js', category: 'Frontend' },
+  { name: 'TypeScript', category: 'Frontend' },
+  { name: 'Tailwind CSS', category: 'Frontend' },
+  { name: 'Laravel', category: 'Backend' },
+  { name: 'PHP', category: 'Backend' },
+  { name: 'Node.js', category: 'Backend' },
+  { name: 'Python', category: 'Backend' },
+  { name: 'REST API', category: 'Backend' },
+  { name: 'Flutter', category: 'Mobile' },
+  { name: 'Dart', category: 'Mobile' },
+  { name: 'Kotlin', category: 'Mobile' },
+  { name: 'MySQL', category: 'Data' },
+  { name: 'Git & CI/CD', category: 'DevOps' },
+  { name: 'Figma', category: 'Design' },
 ];
 
 export default function Skills() {
   const t = useTranslations('skills');
+
   return (
-    <section id="skills" className="relative bg-white py-20 md:py-32 overflow-hidden">
-      {/* Background decorative elements */}
-      <motion.div
-        className="absolute top-20 left-0 w-1 h-64 bg-black opacity-10"
-        initial={{ scaleY: 0 }}
-        whileInView={{ scaleY: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1 }}
-      />
-
+    <section
+      id="skills"
+      className="relative scroll-mt-24 overflow-hidden bg-white py-12 md:py-16"
+    >
       <Container>
-        {/* Header */}
-        <FadeIn>
-          <div className="mb-16 md:mb-24">
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tight">
-              {t('title')}
-              <span className="block italic font-light">{t('titleAccent')}</span>
-            </h2>
-            <motion.div
-              className="mt-6 h-1 bg-black"
-              initial={{ width: 0 }}
-              whileInView={{ width: 96 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            />
-          </div>
-        </FadeIn>
+        <FadeInView className="text-center">
+          <h2 className="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl md:text-[28px]">
+            {t('title')}{' '}
+            <span className="text-[#2563EB]">{t('titleAccent')}</span>
+          </h2>
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-[#64748B]">
+            {t('description')}
+          </p>
+        </FadeInView>
+      </Container>
 
-        {/* Skills Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          {skillCategories.map((category, idx) => (
-            <motion.div
-              key={category.title}
-              className="group relative border-2 border-black p-8 bg-white"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.2 }}
-              whileHover={{
-                y: -8,
-                boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)',
-                transition: { duration: 0.2 }
-              }}
+      {/* Band 2 Reference-Style Horizontal Pill Strip with Soft Side Fades */}
+      <div
+        className="relative mx-auto mt-8 max-w-[1380px] overflow-hidden"
+        style={{
+          maskImage:
+            'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+        }}
+      >
+        {/* Row 1: Real Organizations & Credentials (Flowing Strip) */}
+        <div className="flex w-max animate-flow-marquee gap-3 py-1.5">
+          {[...trustedOrganizations, ...trustedOrganizations].map((org, idx) => (
+            <div
+              key={`${org.name}-${idx}`}
+              className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 shadow-[0_4px_14px_rgba(15,23,42,0.04)] transition-colors duration-200 hover:border-[#93C5FD]"
             >
-              {/* Category number */}
-              <motion.div
-                className="absolute -top-4 -left-4 bg-black text-white w-12 h-12 flex items-center justify-center text-xl font-bold"
-                initial={{ scale: 0, rotate: -180 }}
-                whileInView={{ scale: 1, rotate: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.2 + 0.3 }}
+              <span
+                className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EFF6FF] text-[10px] font-bold text-[#2563EB]"
+                aria-hidden="true"
               >
-                {String(idx + 1).padStart(2, '0')}
-              </motion.div>
-
-              {/* Category title */}
-              <h3 className="text-2xl md:text-3xl font-bold mb-8 tracking-tight">
-                {category.title}
-              </h3>
-
-              {/* Skills list */}
-              <ul className="space-y-3">
-                {category.skills.map((skill, skillIdx) => (
-                  <motion.li
-                    key={skill}
-                    className="flex items-center text-lg text-gray-700 group-hover:text-black transition-colors"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: idx * 0.2 + skillIdx * 0.05 }}
-                  >
-                    <motion.span
-                      className="mr-3 h-2 w-2 bg-black"
-                      whileHover={{ scale: 1.5 }}
-                    />
-                    {skill}
-                  </motion.li>
-                ))}
-              </ul>
-
-              {/* Decorative element */}
-              <motion.div
-                className="absolute bottom-4 right-4 h-16 w-16 border-r-2 border-b-2 border-black opacity-20"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 0.2 }}
-                whileHover={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3 }}
-              />
-            </motion.div>
+                {org.name.slice(0, 2).toUpperCase()}
+              </span>
+              <span className="text-xs sm:text-sm font-semibold text-[#0F172A]">
+                {org.name}
+              </span>
+              <span className="rounded-full bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-medium text-[#64748B]">
+                {org.type}
+              </span>
+            </div>
           ))}
         </div>
+      </div>
+
+      {/* Row 2: Tech Stack Pills (Clean Accessible Grid/Wrap) */}
+      <Container>
+        <FadeInView delay={0.08} className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          {techChips.map((chip) => (
+            <span
+              key={chip.name}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-1.5 text-xs font-semibold text-[#334155] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#93C5FD] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+              <span>{chip.name}</span>
+            </span>
+          ))}
+        </FadeInView>
       </Container>
     </section>
   );

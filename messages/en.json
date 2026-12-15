@@ -5,6 +5,7 @@
     "indonesian": "Indonesian",
     "viewProjects": "View Projects",
     "getInTouch": "Get in Touch",
+    "resume": "Resume",
     "viewDetails": "View Details",
     "viewAllProjects": "View All Projects",
     "showLess": "Show Less",
@@ -12,37 +13,82 @@
     "issued": "Issued:",
     "backToTop": "Back to Top"
   },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "certificates": "Credentials",
+    "experience": "Experience",
+    "contact": "Contact",
+    "resume": "Resume",
+    "menu": "Toggle navigation menu"
+  },
   "hero": {
+    "greeting": "Hi, I'm",
     "role": "Software Developer",
-    "tagline": "Crafting elegant solutions through clean code and innovative design.",
+    "location": "Yogyakarta, Indonesia",
+    "tagline": "I design and build responsive web and mobile applications with clean architecture, business clarity, and dependable performance.",
     "scroll": "Scroll"
   },
   "about": {
-    "title": "About",
-    "titleAccent": "Me",
-    "paragraph1": "I am an Information Systems student who not only studies programming but also gains a comprehensive understanding of business. Throughout my studies, I have explored website and application development as well as information security.",
-    "paragraph2": "Beyond the classroom, I am actively involved in web development communities and have participated in various projects outside of my academic curriculum. These experiences have broadened my perspective and enhanced my ability to integrate technical skills with business insights to create relevant and innovative digital solutions.",
-    "paragraph3": "I believe in continuous learning to deliver innovative solutions that make a real impact.",
+    "badge": "About",
+    "title": "Turning real business needs",
+    "titleAccent": "into reliable software.",
+    "paragraph1": "I believe great software goes beyond clean code—it solves real operational problems clearly and reliably. With a Bachelor of Information Systems from UPN Veteran Yogyakarta, I bridge technical engineering with practical business analysis.",
+    "paragraph2": "Across freelance, company, and academic projects, I have built full-stack web platforms, cross-platform mobile apps, and security-focused systems—combining backend stability with thoughtful, responsive interfaces.",
+    "paragraph3": "Active involvement in web development communities also shaped how I collaborate with teams, maintain code quality, and ship digital products that create measurable impact.",
     "yearsExp": "Years Exp",
     "projects": "Projects",
-    "clients": "Clients"
+    "clients": "Clients",
+    "pillars": {
+      "fullstack": {
+        "title": "Full-Stack Web Systems",
+        "description": "Building scalable web applications and REST APIs with Next.js, React, and Laravel."
+      },
+      "mobile": {
+        "title": "Mobile App Development",
+        "description": "Creating cross-platform mobile apps with Flutter and Kotlin, including offline-ready workflows."
+      },
+      "frontend": {
+        "title": "Responsive UI Engineering",
+        "description": "Translating designs into fast, accessible, and consistent interfaces using Tailwind CSS."
+      },
+      "security": {
+        "title": "Security & Deployment",
+        "description": "Applying information security fundamentals, cloud deployment, and CI/CD automation."
+      }
+    }
   },
   "skills": {
-    "title": "Skills &",
-    "titleAccent": "Expertise"
+    "badge": "Tech Stack",
+    "title": "Technologies I use",
+    "titleAccent": "to ship real products.",
+    "description": "A focused toolkit across frontend, backend, mobile development, and deployment workflows.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile Development",
+      "tools": "Tools & Technologies"
+    }
   },
   "projects": {
-    "title": "Featured",
-    "titleAccent": "Projects",
-    "description": "A selection of my recent work showcasing various technologies and problem-solving approaches."
+    "badge": "Selected Work",
+    "title": "Real-world projects",
+    "titleAccent": "built for impact.",
+    "description": "Each project pairs practical system architecture with responsive UI—covering logistics tracking, company platforms, mobile commerce, and community tools.",
+    "techLabel": "Technologies Used"
   },
   "certificates": {
+    "badge": "Credentials",
     "title": "Certifications &",
-    "titleAccent": "Credentials"
+    "titleAccent": "verified milestones.",
+    "description": "Formal training, cloud certification, and recognition earned alongside academic and professional work."
   },
   "experience": {
+    "badge": "Journey",
     "title": "Experience &",
-    "titleAccent": "Education",
+    "titleAccent": "academic foundation.",
+    "description": "Hands-on roles building production logistics, psychology ecosystem, and community web platforms.",
     "work": "Work Experience",
     "education": "Education",
     "jobs": {
@@ -87,19 +133,27 @@
       "bachelor": {
         "degree": "Bachelor of Information Systems",
         "institution": "UPN Veteran Yogyakarta",
-        "period": "2023 - now",
+        "period": "2023 - Nov 2026",
         "details": "Graduated with Honors. Focus on Information Systems, Business Analysis, and Application Development."
       }
     }
   },
   "contact": {
-    "title": "Let's",
-    "titleAccent": "Create",
-    "titleEnd": "Together",
-    "description": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+    "badge": "Ready for Collaboration",
+    "title": "Let's build",
+    "titleAccent": "something impactful.",
+    "titleEnd": "",
+    "description": "Whether you need a responsive web platform, mobile application, or backend integration, I'd be glad to discuss how we can turn your requirements into dependable software.",
     "emailMe": "Email Me",
     "sendMessage": "Send Message",
-    "connect": "Connect With Me",
+    "connect": "Let's Connect",
+    "connectSubtitle": "Have a project or opportunity in mind? Reach out through email or any platform below.",
+    "platforms": "Platforms",
+    "location": "Yogyakarta, Indonesia",
+    "responseNote": "Open to freelance & full-time opportunities",
+    "highlight1": "Clean Architecture",
+    "highlight2": "Web & Mobile",
+    "highlight3": "Responsive UI",
     "available": "Available for freelance projects"
   },
   "detail": {
@@ -131,6 +185,12 @@
     "certificateId": "Certificate ID",
     "issuedBy": "Issued By",
     "yearObtained": "Year Obtained",
-    "notFound": "Certificate not found"
+    "notFound": "Certificate not found",
+    "previousProject": "Previous Project",
+    "nextProject": "Next Project",
+    "closePreview": "Close preview",
+    "clickToEnlarge": "Click any mockup to enlarge",
+    "projectNotFoundTitle": "Project Not Found",
+    "projectNotFoundDescription": "The project you're looking for doesn't exist or has been removed."
   }
 }

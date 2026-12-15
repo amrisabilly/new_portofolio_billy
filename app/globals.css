@@ -2,66 +2,115 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #000000;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --border: #e2e8f0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --font-sans: var(--font-plus-jakarta);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar for webkit browsers */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle architectural grid background matching reference showcase bands */
+.bg-soft-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Electric sky-to-royal blue gradient matching reference hero & CTA banners */
+.bg-blue-showcase {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(191, 219, 254, 0.9) 0%, rgba(96, 165, 250, 0.35) 45%, transparent 75%),
+    linear-gradient(155deg, #93c5fd 0%, #60a5fa 24%, #3b82f6 58%, #1d4ed8 100%);
+}
+
+/* Marquee flow track for horizontal pill strip (pure transform, GPU-friendly) */
+@keyframes flow-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-flow-marquee {
+  animation: flow-marquee 34s linear infinite;
+}
+
+.animate-flow-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow-marquee {
+    animation: none;
+  }
+}
+
+/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ffffff;
-  border-left: 1px solid #e5e5e5;
+  background: #f8fafc;
+  border-left: 1px solid #e2e8f0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #000000;
-  border: 2px solid #ffffff;
-  transition: background 0.3s ease;
+  background: #94a3b8;
+  border: 2px solid #f8fafc;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #333333;
+  background: #2563eb;
 }
 
-/* Selection color */
 ::selection {
-  background: #000000;
+  background: #2563eb;
   color: #ffffff;
 }
 
 ::-moz-selection {
-  background: #000000;
+  background: #2563eb;
   color: #ffffff;
 }
 
-/* Remove focus outline for mouse users, keep for keyboard users */
 :focus:not(:focus-visible) {
   outline: none;
 }
 
 :focus-visible {
-  outline: 2px solid #000000;
+  outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
-

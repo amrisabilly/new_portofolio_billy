@@ -5,6 +5,7 @@
     "indonesian": "Indonesia",
     "viewProjects": "Lihat Proyek",
     "getInTouch": "Hubungi Saya",
+    "resume": "CV / Resume",
     "viewDetails": "Lihat Detail",
     "viewAllProjects": "Lihat Semua Proyek",
     "showLess": "Tampilkan Lebih Sedikit",
@@ -12,37 +13,82 @@
     "issued": "Diterbitkan:",
     "backToTop": "Kembali ke Atas"
   },
+  "nav": {
+    "about": "Tentang",
+    "skills": "Keahlian",
+    "projects": "Proyek",
+    "certificates": "Sertifikasi",
+    "experience": "Pengalaman",
+    "contact": "Kontak",
+    "resume": "CV",
+    "menu": "Buka menu navigasi"
+  },
   "hero": {
-    "role": "Pengembang Perangkat Lunak",
-    "tagline": "Menciptakan solusi elegan melalui kode yang bersih dan desain inovatif.",
+    "greeting": "Halo, saya",
+    "role": "Software Developer",
+    "location": "Yogyakarta, Indonesia",
+    "tagline": "Saya merancang dan membangun aplikasi web serta mobile yang responsif dengan arsitektur bersih, pemahaman bisnis, dan performa yang andal.",
     "scroll": "Gulir"
   },
   "about": {
-    "title": "Tentang",
-    "titleAccent": "Saya",
-    "paragraph1": "Saya adalah mahasiswa Sistem Informasi yang tidak hanya mempelajari pemrograman, tetapi juga memahami bisnis secara menyeluruh. Selama kuliah, saya mempelajari pengembangan situs web dan aplikasi serta keamanan informasi.",
-    "paragraph2": "Di luar perkuliahan, saya aktif dalam komunitas pengembangan web dan berpartisipasi dalam berbagai proyek. Pengalaman ini memperluas perspektif saya dan meningkatkan kemampuan untuk menggabungkan keterampilan teknis dengan wawasan bisnis guna menciptakan solusi digital yang relevan dan inovatif.",
-    "paragraph3": "Saya percaya pada pembelajaran berkelanjutan untuk menghadirkan solusi inovatif yang memberikan dampak nyata.",
+    "badge": "Tentang",
+    "title": "Mengubah kebutuhan bisnis",
+    "titleAccent": "menjadi software yang andal.",
+    "paragraph1": "Saya percaya perangkat lunak yang baik bukan hanya soal kode yang rapi, tetapi juga menyelesaikan masalah operasional secara jelas dan andal. Berbekal pendidikan Sistem Informasi di UPN Veteran Yogyakarta, saya memadukan rekayasa teknis dengan analisis bisnis yang praktis.",
+    "paragraph2": "Melalui proyek freelance, perusahaan, dan akademik, saya telah membangun platform web full-stack, aplikasi mobile lintas platform, serta sistem yang berfokus pada keamanan—menggabungkan stabilitas backend dengan antarmuka yang responsif.",
+    "paragraph3": "Keterlibatan aktif di komunitas pengembangan web juga membentuk cara saya berkolaborasi dalam tim, menjaga kualitas kode, dan menghadirkan produk digital yang memberi dampak nyata.",
     "yearsExp": "Tahun Pengalaman",
     "projects": "Proyek",
-    "clients": "Klien"
+    "clients": "Klien",
+    "pillars": {
+      "fullstack": {
+        "title": "Sistem Web Full-Stack",
+        "description": "Membangun aplikasi web skalabel dan REST API menggunakan Next.js, React, dan Laravel."
+      },
+      "mobile": {
+        "title": "Pengembangan Aplikasi Mobile",
+        "description": "Mengembangkan aplikasi mobile lintas platform dengan Flutter dan Kotlin, termasuk dukungan mode offline."
+      },
+      "frontend": {
+        "title": "Rekayasa Antarmuka Responsif",
+        "description": "Mewujudkan desain menjadi antarmuka yang cepat, mudah diakses, dan konsisten dengan Tailwind CSS."
+      },
+      "security": {
+        "title": "Keamanan & Deployment",
+        "description": "Menerapkan dasar keamanan informasi, deployment cloud, serta otomasi CI/CD."
+      }
+    }
   },
   "skills": {
-    "title": "Keahlian &",
-    "titleAccent": "Kompetensi"
+    "badge": "Tech Stack",
+    "title": "Teknologi yang saya gunakan",
+    "titleAccent": "untuk membangun produk nyata.",
+    "description": "Rangkaian teknologi yang saya kuasai di sisi frontend, backend, pengembangan mobile, hingga alur deployment.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Pengembangan Mobile",
+      "tools": "Alat & Teknologi"
+    }
   },
   "projects": {
-    "title": "Proyek",
-    "titleAccent": "Unggulan",
-    "description": "Pilihan karya terbaru saya yang menampilkan berbagai teknologi dan pendekatan pemecahan masalah."
+    "badge": "Karya Pilihan",
+    "title": "Proyek nyata yang",
+    "titleAccent": "dibangun untuk dampak.",
+    "description": "Setiap proyek memadukan arsitektur sistem yang praktis dengan antarmuka responsif—mulai dari pelacakan logistik, platform perusahaan, aplikasi mobile, hingga komunitas.",
+    "techLabel": "Teknologi yang Digunakan"
   },
   "certificates": {
+    "badge": "Kredensial",
     "title": "Sertifikasi &",
-    "titleAccent": "Kredensial"
+    "titleAccent": "pencapaian terverifikasi.",
+    "description": "Pelatihan resmi, sertifikasi cloud, serta penghargaan yang diraih selama perjalanan akademik dan profesional."
   },
   "experience": {
+    "badge": "Perjalanan",
     "title": "Pengalaman &",
-    "titleAccent": "Pendidikan",
+    "titleAccent": "latar pendidikan.",
+    "description": "Pengalaman langsung membangun sistem logistik produksi, ekosistem platform psikologi, dan website komunitas.",
     "work": "Pengalaman Kerja",
     "education": "Pendidikan",
     "jobs": {
@@ -87,19 +133,27 @@
       "bachelor": {
         "degree": "Sarjana Sistem Informasi",
         "institution": "UPN Veteran Yogyakarta",
-        "period": "2023 - sekarang",
+        "period": "2023 - Nov 2026",
         "details": "Lulus dengan predikat kehormatan. Berfokus pada Sistem Informasi, Analisis Bisnis, dan Pengembangan Aplikasi."
       }
     }
   },
   "contact": {
-    "title": "Mari",
-    "titleAccent": "Berkarya",
-    "titleEnd": "Bersama",
-    "description": "Saya selalu terbuka untuk mendiskusikan proyek baru, ide kreatif, atau kesempatan untuk menjadi bagian dari visi Anda.",
+    "badge": "Siap Berkolaborasi",
+    "title": "Mari bangun",
+    "titleAccent": "sesuatu yang berdampak.",
+    "titleEnd": "",
+    "description": "Baik untuk membangun platform web responsif, aplikasi mobile, maupun integrasi backend, saya terbuka untuk berdiskusi dan mewujudkannya menjadi sistem yang andal.",
     "emailMe": "Email Saya",
     "sendMessage": "Kirim Pesan",
     "connect": "Terhubung Dengan Saya",
+    "connectSubtitle": "Punya proyek atau peluang kolaborasi? Hubungi saya lewat email atau platform berikut.",
+    "platforms": "Platform",
+    "location": "Yogyakarta, Indonesia",
+    "responseNote": "Terbuka untuk proyek freelance & peluang kerja",
+    "highlight1": "Arsitektur Bersih",
+    "highlight2": "Web & Mobile",
+    "highlight3": "UI Responsif",
     "available": "Tersedia untuk proyek freelance"
   },
   "detail": {
@@ -131,6 +185,12 @@
     "certificateId": "ID Sertifikat",
     "issuedBy": "Diterbitkan Oleh",
     "yearObtained": "Tahun Diperoleh",
-    "notFound": "Sertifikat tidak ditemukan"
+    "notFound": "Sertifikat tidak ditemukan",
+    "previousProject": "Proyek Sebelumnya",
+    "nextProject": "Proyek Berikutnya",
+    "closePreview": "Tutup pratinjau",
+    "clickToEnlarge": "Klik mockup untuk memperbesar",
+    "projectNotFoundTitle": "Proyek Tidak Ditemukan",
+    "projectNotFoundDescription": "Proyek yang Anda cari tidak tersedia atau telah dihapus."
   }
 }

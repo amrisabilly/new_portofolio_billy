@@ -1,150 +1,238 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
-import Container from '../ui/Container';
-import FadeIn from '../ui/FadeIn';
-import { certificates, getLocalizedCertificate } from '@/app/data/certificates';
+import { motion } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
+import Container from '../ui/Container';
+import { certificates, getLocalizedCertificate } from '@/app/data/certificates';
+import { EASE_SMOOTH, FadeInView, SectionPillBadge } from '../ui/MotionPrimitives';
 
 export default function Certificates() {
   const t = useTranslations('certificates');
   const common = useTranslations('common');
+  const detail = useTranslations('detail');
   const locale = useLocale();
-  const localizedCertificates = certificates.map((certificate) => getLocalizedCertificate(certificate, locale));
+
+  const [selectedIdx, setSelectedIdx] = useState(1); // Default to Alibaba Cloud Certified Developer or first
   const [showAll, setShowAll] = useState(false);
-  const maxInitialCerts = 6; // 2 rows x 3 columns
-  const displayedCerts = showAll ? localizedCertificates : localizedCertificates.slice(0, maxInitialCerts);
-  const hasMoreCerts = localizedCertificates.length > maxInitialCerts;
+
+  const localizedCertificates = certificates.map((certificate) =>
+    getLocalizedCertificate(certificate, locale)
+  );
+  const featuredCert = localizedCertificates[selectedIdx] ?? localizedCertificates[0];
+  const quickHighlights = localizedCertificates.slice(0, 4);
 
   return (
-    <section id="certificates" className="relative bg-white py-20 md:py-32">
+    <section
+      id="certificates"
+      className="relative scroll-mt-24 overflow-hidden bg-[#F8FAFC]/70 py-16 md:py-24"
+    >
       <Container>
-        {/* Header */}
-        <FadeIn>
-          <div className="mb-16 md:mb-24">
-            <h2 className="text-5xl md:text-7xl font-bold tracking-tight">
-              {t('title')}
-              <span className="block italic font-light">{t('titleAccent')}</span>
+        {/* Reference Band 6: 2-Column Asymmetric Split */}
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Copy, Toggle & 4 Bottom Icon Pills */}
+          <FadeInView className="space-y-6 lg:col-span-6">
+            <SectionPillBadge label={t('badge')} />
+
+            <h2 className="text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[42px] leading-[1.14]">
+              {t('title')}{' '}
+              <span className="text-[#2563EB]">{t('titleAccent')}</span>
             </h2>
+
+            <p className="max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base">
+              {t('description')}
+            </p>
+
+            {/* Interactive Quick Credential Pills (4 pills matching reference bottom-left strip) */}
+            <div className="space-y-2.5 pt-1">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                Featured Credentials
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {quickHighlights.map((cert, idx) => {
+                  const isActive = idx === selectedIdx;
+                  return (
+                    <button
+                      key={cert.id}
+                      type="button"
+                      onClick={() => setSelectedIdx(idx)}
+                      className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                        isActive
+                          ? 'border-[#2563EB] bg-white text-[#2563EB] shadow-[0_6px_18px_rgba(37,99,235,0.12)]'
+                          : 'border-[#E2E8F0] bg-white/90 text-[#334155] hover:border-[#93C5FD] hover:text-[#0F172A]'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-bold ${
+                          isActive
+                            ? 'bg-[#2563EB] text-white'
+                            : 'bg-[#EFF6FF] text-[#2563EB]'
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="truncate">{cert.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Expand All Credentials Button */}
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E293B] cursor-pointer"
+              >
+                <span>
+                  {showAll
+                    ? common('showLess')
+                    : `${common('viewAllCredentials')} (${localizedCertificates.length})`}
+                </span>
+                <span aria-hidden="true">{showAll ? '↑' : '→'}</span>
+              </button>
+            </div>
+          </FadeInView>
+
+          {/* Right Column: Elevated Credential Preview Card matching Reference Band 6 */}
+          <FadeInView delay={0.08} className="lg:col-span-6">
             <motion.div
-              className="mt-6 h-1 bg-black"
-              initial={{ width: 0 }}
-              whileInView={{ width: 96 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            />
-          </div>
-        </FadeIn>
+              key={featuredCert.id}
+              initial={{ opacity: 0.75, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE_SMOOTH }}
+              className="mx-auto max-w-md rounded-[26px] border border-[#E2E8F0] bg-white p-5 sm:p-6 shadow-[0_24px_60px_rgba(15,23,42,0.09)]"
+            >
+              {/* Top Header */}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-xs font-bold text-white shadow-xs">
+                    {String(selectedIdx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold text-[#0F172A]">
+                      {featuredCert.issuer}
+                    </p>
+                    <p className="text-[11px] font-mono text-[#64748B]">
+                      {common('issued')} {featuredCert.year}
+                    </p>
+                  </div>
+                </div>
+                <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[10px] font-mono font-semibold text-[#2563EB]">
+                  Verified
+                </span>
+              </div>
 
-        {/* Certificates Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {displayedCerts.map((cert, idx) => (
-              <Link key={cert.id} href={`/certificates/${cert.id}`}>
-                <motion.div
-                  className="group relative border-2 border-black p-6 bg-white cursor-pointer h-full"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
-                  whileHover={{
-                    x: -4,
-                    y: -4,
-                    boxShadow: '6px 6px 0px 0px rgba(0,0,0,1)',
-                    transition: { duration: 0.2 }
-                  }}
-                  layout
+              {/* Prominent Title & Credential ID */}
+              <div className="mt-4">
+                <h3 className="text-xl font-extrabold tracking-tight text-[#0F172A]">
+                  {featuredCert.title}
+                </h3>
+                <p
+                  className="mt-1 truncate text-xs font-mono text-[#64748B]"
+                  title={featuredCert.shortId}
                 >
-                  {/* Certificate ID */}
-                  <motion.div
-                    className="absolute -top-3 -right-3 bg-black text-white px-3 py-1 text-xs font-mono"
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.1 + 0.2 }}
-                  >
-                    {cert.shortId}
-                  </motion.div>
+                  ID: {featuredCert.shortId}
+                </p>
+              </div>
 
-                  {/* Content */}
-                  <div className="space-y-4">
-                    <div className="h-16 flex items-center">
-                      <h3 className="text-xl font-bold leading-tight">
-                        {cert.title}
-                      </h3>
+              {/* Certificate Image Preview */}
+              <Link
+                href={`/certificates/${featuredCert.id}`}
+                className="group relative mt-4 block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC]"
+              >
+                <Image
+                  src={featuredCert.image}
+                  alt={featuredCert.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  sizes="(max-width: 768px) 90vw, 420px"
+                />
+              </Link>
+
+              {/* Skills Pills */}
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {featuredCert.skills.slice(0, 4).map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-medium text-[#334155]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+
+              {/* Bottom Pill Action Bar matching Reference Right Card Footer */}
+              <div className="mt-5 flex items-center gap-2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-2">
+                <Link
+                  href={`/certificates/${featuredCert.id}`}
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#1D4ED8]"
+                >
+                  <span>{common('viewDetails')}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                {featuredCert.credentialUrl && (
+                  <a
+                    href={featuredCert.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#0F172A] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+                  >
+                    {detail('verify')} ↗
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </FadeInView>
+        </div>
+
+        {/* Expandable Grid of All 9 Certificates */}
+        {showAll && (
+          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {localizedCertificates.map((cert, idx) => (
+              <FadeInView key={cert.id} delay={(idx % 3) * 0.05}>
+                <Link
+                  href={`/certificates/${cert.id}`}
+                  className="group flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-[0_6px_20px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-[0_14px_30px_rgba(37,99,235,0.08)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex h-7 items-center rounded-full bg-[#2563EB] px-2.5 text-xs font-mono font-semibold text-white">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span
+                        className="min-w-0 truncate rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[10px] font-mono text-[#64748B]"
+                        title={cert.shortId}
+                      >
+                        {cert.shortId}
+                      </span>
                     </div>
 
-                    <div className="border-t border-gray-200 pt-4 space-y-2">
-                      <p className="text-sm text-gray-600 font-medium">
+                    <h3 className="mt-3.5 text-base font-bold text-[#0F172A] transition-colors group-hover:text-[#2563EB]">
+                      {cert.title}
+                    </h3>
+                  </div>
+
+                  <div className="mt-4 flex items-end justify-between gap-2 border-t border-[#E2E8F0] pt-3.5">
+                    <div>
+                      <p className="text-xs font-semibold text-[#334155]">
                         {cert.issuer}
                       </p>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-[11px] text-[#64748B]">
                         {common('issued')} {cert.year}
                       </p>
                     </div>
-
-                    {/* View Details CTA */}
-                    <div className="pt-2">
-                      <span className="text-sm font-medium group-hover:underline">
-                        {common('viewDetails')} →
-                      </span>
-                    </div>
+                    <span className="shrink-0 text-xs font-semibold text-[#2563EB]">
+                      {common('viewDetails')} →
+                    </span>
                   </div>
-
-                  {/* Index number decoration */}
-                  <motion.div
-                    className="absolute bottom-4 right-4 text-5xl font-black text-gray-100 group-hover:text-gray-200 transition-colors"
-                    whileHover={{ scale: 1.2 }}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </motion.div>
-                </motion.div>
-              </Link>
+                </Link>
+              </FadeInView>
             ))}
-          </AnimatePresence>
-        </div>
-
-        {/* View all/Show less button */}
-        {hasMoreCerts && (
-          <motion.div
-            className="mt-12 text-center"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.5 }}
-          >
-            <motion.button
-              onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 text-lg font-medium group border-2 border-black px-8 py-3 bg-white hover:bg-black hover:text-white transition-colors"
-              whileHover={{ 
-                x: -4,
-                y: -4,
-                boxShadow: '6px 6px 0px 0px rgba(0,0,0,1)',
-              }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {showAll ? (
-                <>
-                  {common('showLess')}
-                  <motion.span className="text-2xl">↑</motion.span>
-                </>
-              ) : (
-                <>
-                  {common('viewAllCredentials')} 
-                  <motion.span
-                    className="text-2xl"
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  >
-                    →
-                  </motion.span>
-                </>
-              )}
-            </motion.button>
-          </motion.div>
+          </div>
         )}
       </Container>
     </section>

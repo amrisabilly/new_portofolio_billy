@@ -1,180 +1,131 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import Container from '../ui/Container';
-import Button from '../ui/Button';
-import FadeIn from '../ui/FadeIn';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { useTranslations } from 'next-intl';
-
-const socialLinks = [
-  { name: 'GitHub', url: 'https://github.com/amrisabilly' },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/amri-sabilly-1a2a44319/' },
-  { name: 'Twitter', url: 'https://x.com/queenbee973569' },
-  { name: 'Email', url: 'mailto:amrsabill@gmail.com' }
-];
+import Container from '../ui/Container';
+import {
+  FadeInView,
+  SectionPillBadge,
+  useAllowParallax,
+} from '../ui/MotionPrimitives';
 
 export default function Contact() {
   const t = useTranslations('contact');
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const common = useTranslations('common');
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const allowParallax = useAllowParallax();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+
+  const beamY = useTransform(scrollYProgress, [0, 1], [-40, allowParallax ? 40 : -40]);
+  const blockLeftY = useTransform(scrollYProgress, [0, 1], [30, allowParallax ? -40 : 30]);
+  const blockRightY = useTransform(scrollYProgress, [0, 1], [-30, allowParallax ? 40 : -30]);
+
+  const highlights = [t('highlight1'), t('highlight2'), t('highlight3')];
 
   return (
-    <section id="contact" className="relative bg-white min-h-screen flex items-center py-20 md:py-32 overflow-hidden">
-      {/* Animated background elements */}
-      <motion.div
-        className="absolute top-1/4 right-0 w-96 h-96 border-2 border-black opacity-5"
-        animate={{
-          rotate: [0, 90, 180, 270, 360],
-          scale: [1, 1.1, 1, 0.9, 1],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          ease: "linear"
-        }}
-      />
+    <section
+      ref={sectionRef}
+      id="contact"
+      className="relative scroll-mt-24 bg-white py-12 md:py-20"
+    >
+      <Container>
+        <FadeInView>
+          <div className="bg-blue-showcase relative mx-auto max-w-6xl overflow-hidden rounded-[26px] sm:rounded-[32px] px-6 py-14 text-center shadow-[0_24px_60px_rgba(37,99,235,0.22)] sm:px-10 sm:py-16 lg:py-20">
+            {/* Diagonal Light Beams (Parallax) */}
+            <motion.div
+              style={{ y: allowParallax ? beamY : 0 }}
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            >
+              <div className="absolute -top-24 left-1/2 h-[420px] w-[220px] -translate-x-1/2 rotate-[24deg] bg-gradient-to-b from-white/30 via-white/10 to-transparent blur-2xl" />
+              <div className="absolute -top-16 right-[18%] h-[360px] w-[140px] -rotate-[24deg] bg-gradient-to-b from-white/25 to-transparent blur-xl" />
+            </motion.div>
 
-      <Container className="relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-          {/* Left: CTA */}
-          <FadeIn direction="left">
-            <div className="space-y-8">
-              <div>
-                <motion.h2
-                  className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none"
-                  initial={{ opacity: 0, x: -50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8 }}
-                >
-                  {t('title')}
-                  <span className="block italic font-light">{t('titleAccent')}</span>
-                  <span className="block">{t('titleEnd')}</span>
-                </motion.h2>
-                <motion.div
-                  className="mt-6 h-1 bg-black"
-                  initial={{ width: 0 }}
-                  whileInView={{ width: 96 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, delay: 0.3 }}
-                />
-              </div>
+            {/* Translucent 3D Geometric Blocks (Parallax) */}
+            <motion.div
+              style={{ y: allowParallax ? blockLeftY : 0 }}
+              className="pointer-events-none absolute -bottom-10 -left-10 hidden h-44 w-44 rotate-[-18deg] rounded-3xl border border-white/25 bg-white/10 backdrop-blur-[2px] md:block"
+              aria-hidden="true"
+            />
+            <motion.div
+              style={{ y: allowParallax ? blockRightY : 0 }}
+              className="pointer-events-none absolute -top-10 -right-10 hidden h-48 w-48 rotate-[20deg] rounded-3xl border border-white/25 bg-white/10 backdrop-blur-[2px] md:block"
+              aria-hidden="true"
+            />
 
-              <p className="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-lg">
+            <div className="relative z-10 mx-auto max-w-2xl">
+              <SectionPillBadge variant="glass" label={t('badge')} />
+
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[44px] leading-[1.14]">
+                {t('title')} {t('titleAccent')}
+              </h2>
+
+              <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-blue-50/95 sm:text-base">
                 {t('description')}
               </p>
 
-              {/* Decorative element */}
-              <div className="flex gap-2 pt-8">
-                {[2, 1.5, 1].map((height, idx) => (
-                  <motion.div
-                    key={idx}
-                    className="w-2 bg-black"
-                    style={{ height: `${height * 4}rem` }}
-                    initial={{ scaleY: 0 }}
-                    whileInView={{ scaleY: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    whileHover={{ scaleY: 1.2 }}
-                  />
-                ))}
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* Right: Contact info */}
-          <FadeIn direction="right" delay={200}>
-            <div className="space-y-12">
-              {/* Email CTA */}
-              <motion.div
-                className="border-2 border-black p-8 bg-white"
-                whileHover={{
-                  y: -8,
-                  boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)',
-                  transition: { duration: 0.2 }
-                }}
-              >
-                <p className="text-sm uppercase tracking-wider text-gray-600 mb-4">
-                  {t('emailMe')}
-                </p>
-                <motion.a
-                  href="mailto:amrisabilly@example.com"
-                  className="text-2xl md:text-3xl font-bold block mb-6 hover:italic transition-all"
-                  whileHover={{ x: 10 }}
+              {/* Reference-Style Glass Pill CTA Bar */}
+              <div className="mx-auto mt-8 inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/35 bg-white/20 p-2 backdrop-blur-md shadow-[0_12px_32px_rgba(15,23,42,0.14)] sm:flex-nowrap sm:rounded-full sm:p-1.5 sm:pl-4">
+                <a
+                  href="mailto:amrsabill@gmail.com"
+                  className="truncate text-xs sm:text-sm font-medium text-white hover:underline"
                 >
                   amrsabill@gmail.com
-                </motion.a>
-                <Button variant="primary" href="mailto:amrisabilly@example.com">
-                  {t('sendMessage')}
-                </Button>
-              </motion.div>
+                </a>
 
-              {/* Social Links */}
-              <div className="space-y-6">
-                <p className="text-sm uppercase tracking-wider text-gray-600">
-                  {t('connect')}
-                </p>
-                
-                <div className="grid grid-cols-2 gap-4">
-                  {socialLinks.map((link, idx) => (
-                    <motion.a
-                      key={link.name}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative border-2 border-black p-4 text-center font-medium overflow-hidden"
-                      onHoverStart={() => setHoveredIndex(idx)}
-                      onHoverEnd={() => setHoveredIndex(null)}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: idx * 0.1 }}
-                      whileHover={{ scale: 1.05 }}
+                <a
+                  href="mailto:amrsabill@gmail.com"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] py-2 pl-2.5 pr-4 text-xs sm:text-sm font-semibold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E293B]"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15">
+                    <svg
+                      className="h-3.5 w-3.5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
                     >
-                      <motion.div
-                        className="absolute inset-0 bg-black"
-                        initial={{ x: '-100%' }}
-                        animate={{ x: hoveredIndex === idx ? 0 : '-100%' }}
-                        transition={{ duration: 0.3 }}
-                      />
-                      <span className={`relative z-10 text-lg transition-colors ${
-                        hoveredIndex === idx ? 'text-white' : 'text-black'
-                      }`}>
-                        {link.name}
-                      </span>
-                      <motion.span
-                        className={`relative z-10 block text-xs mt-1 transition-colors ${
-                          hoveredIndex === idx ? 'text-white' : 'text-black'
-                        }`}
-                        animate={{ opacity: hoveredIndex === idx ? 1 : 0 }}
-                      >
-                        →
-                      </motion.span>
-                    </motion.a>
-                  ))}
-                </div>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 7l9 6 9-6" />
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                    </svg>
+                  </span>
+                  <span>{t('sendMessage')}</span>
+                </a>
               </div>
 
-              {/* Availability status */}
-              <motion.div
-                className="flex items-center gap-4 pt-8"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.8 }}
-              >
-                <motion.div
-                  className="h-3 w-3 bg-black"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                <p className="text-sm font-medium tracking-wider uppercase">
-                  {t('available')}
-                </p>
-              </motion.div>
+              {/* Highlights + Resume + Availability */}
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+                {highlights.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-white/25 bg-white/12 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm"
+                  >
+                    {item}
+                  </span>
+                ))}
+                <a
+                  href="/CV_AMRISABILLY.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-white/35 bg-white px-3 py-1 text-[11px] font-semibold text-[#2563EB] transition-colors hover:bg-blue-50"
+                >
+                  {common('resume')} ↗
+                </a>
+              </div>
+
+              <p className="mt-4 text-xs text-blue-100/90">
+                {t('location')} • {t('responseNote')}
+              </p>
             </div>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeInView>
       </Container>
     </section>
   );
