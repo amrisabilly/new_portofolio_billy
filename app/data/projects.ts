@@ -39,6 +39,7 @@ export const projects: Project[] = [
     repository: undefined,
     liveDemo: 'https://monitoringweb.decoratics.id/',
     mockups: [
+      '/portofolio/naga_cargo/studio.jpg',
       '/portofolio/naga_cargo/porto1.webp',
       '/portofolio/naga_cargo/porto2.webp',
       '/portofolio/naga_cargo/porto3.webp',
@@ -72,6 +73,7 @@ export const projects: Project[] = [
     repository: undefined,
     liveDemo: 'https://berbinar.in/',
     mockups: [
+      '/portofolio/berbinar/studio.jpg',
       '/portofolio/berbinar/porto4.webp',
       '/portofolio/berbinar/porto2.webp',
       '/portofolio/berbinar/porto3.webp'
@@ -105,6 +107,7 @@ export const projects: Project[] = [
     repository: 'https://github.com/amrisabilly/aplikasi_coffee_shop.git',
     liveDemo: undefined,
     mockups: [
+      '/portofolio/coffe/studio.jpg',
       '/portofolio/coffe/porto1.webp',
       '/portofolio/coffe/porto2.webp',
       '/portofolio/coffe/porto3.webp',
@@ -139,6 +142,7 @@ export const projects: Project[] = [
     repository: 'https://github.com/web-himasisfo/project-web-himasisfo.git',
     liveDemo: undefined,
     mockups: [
+      '/portofolio/hima/studio.jpg',
       '/portofolio/hima/porto1.webp',
       '/portofolio/hima/porto2.webp',
       '/portofolio/hima/porto3.webp',
@@ -174,6 +178,7 @@ export const projects: Project[] = [
     repository: 'https://github.com/amrisabilly/aplikasi_kriptografi.git',
     liveDemo: undefined,
     mockups: [
+      '/portofolio/kripto1/studio.jpg',
       '/portofolio/kripto1/porto1.webp',
       '/portofolio/kripto1/porto2.webp',
       '/portofolio/kripto1/porto3.webp',
@@ -209,6 +214,7 @@ export const projects: Project[] = [
     repository: 'https://github.com/amrisabilly/kripografi_steganografi.git',
     liveDemo: undefined,
     mockups: [
+      '/portofolio/kripto2/studio.jpg',
       '/portofolio/kripto2/porto1.webp',
       '/portofolio/kripto2/porto2.webp',
       '/portofolio/kripto2/porto3.webp',
@@ -244,6 +250,7 @@ export const projects: Project[] = [
     repository: 'https://github.com/amrisabilly/project-pandawara.git',
     liveDemo: undefined,
     mockups: [
+      '/portofolio/pandawara/studio.jpg',
       '/portofolio/pandawara/porto1.webp',
       '/portofolio/pandawara/porto2.webp',
       '/portofolio/pandawara/porto3.webp',
@@ -276,6 +283,7 @@ export const projects: Project[] = [
     repository: 'https://github.com/amrisabilly/Website-Aku_sewa.git',
     liveDemo: undefined,
     mockups: [
+      '/portofolio/sewa/studio.jpg',
       '/portofolio/sewa/porto1.webp',
       '/portofolio/sewa/porto2.webp',
       '/portofolio/sewa/porto3.webp'
