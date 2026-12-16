@@ -17,9 +17,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Amri Sabilly - Software Developer Portfolio",
+  title: "Amri Sabilly - Fullstack Developer Portfolio",
   description:
-    "Portfolio of Amri Sabilly, a software developer specializing in modern web and mobile development with React, Next.js, Laravel, Flutter, and TypeScript.",
+    "Portfolio of Amri Sabilly, a fullstack developer specializing in modern web and mobile development with React, Next.js, Laravel, Flutter, and TypeScript.",
 };
 
 export default async function RootLayout({

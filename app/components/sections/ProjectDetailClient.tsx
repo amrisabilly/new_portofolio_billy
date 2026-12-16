@@ -11,7 +11,7 @@ import { FadeInView } from '@/app/components/ui/MotionPrimitives';
 import {
   getLocalizedProject,
   getProjectById,
-  projects,
+  activeProjects,
 } from '@/app/data/projects';
 
 interface ProjectDetailClientProps {
@@ -26,8 +26,8 @@ export default function ProjectDetailClient({
   const locale = useLocale();
   const [activeMockup, setActiveMockup] = useState<string | null>(null);
 
-  const projectIndex = projects.findIndex((item) => item.id === projectId);
-  const projectData = projectIndex >= 0 ? projects[projectIndex] : getProjectById(projectId);
+  const projectIndex = activeProjects.findIndex((item) => item.id === projectId);
+  const projectData = projectIndex >= 0 ? activeProjects[projectIndex] : getProjectById(projectId);
 
   useEffect(() => {
     if (!activeMockup) return;
@@ -45,10 +45,10 @@ export default function ProjectDetailClient({
   }
 
   const project = getLocalizedProject(projectData, locale);
-  const prevProjectData = projectIndex > 0 ? projects[projectIndex - 1] : null;
+  const prevProjectData = projectIndex > 0 ? activeProjects[projectIndex - 1] : null;
   const nextProjectData =
-    projectIndex >= 0 && projectIndex < projects.length - 1
-      ? projects[projectIndex + 1]
+    projectIndex >= 0 && projectIndex < activeProjects.length - 1
+      ? activeProjects[projectIndex + 1]
       : null;
   const prevProject = prevProjectData
     ? getLocalizedProject(prevProjectData, locale)

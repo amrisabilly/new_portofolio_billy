@@ -1,5 +1,6 @@
 export interface Project {
   id: string;
+  isActive?: boolean;
   title: string;
   description: string;
   longDescription: string;
@@ -25,6 +26,7 @@ type ProjectCopy = Pick<
 export const projects: Project[] = [
   {
     id: 'naga-cargo-indonesia',
+    isActive: false,
     title: 'Naga Cargo Indonesia Delivery System',
     description: 'A mobile application and web dashboard system for monitoring deliveries and courier photo proof across Indonesia for Naga Cargo Indonesia (JNE Cargo).',
     longDescription: 'A third-party project with Naga Cargo Indonesia (JNE Cargo) as a Fullstack Developer. I developed a mobile application (Flutter/Dart) used by couriers to upload delivery photo proof throughout Indonesia according to their assigned regions. The app is only accessible in designated areas, supports image compression for small yet clear files, and can be used offline (without network). Additionally, I built a dashboard website (Laravel) for monitoring courier activities and PIC data. The system uses APIs to integrate the app and website, ensuring efficient and real-time delivery and monitoring processes.',
@@ -292,6 +294,8 @@ export const projects: Project[] = [
   },
 ];
 
+export const activeProjects = projects.filter(project => project.isActive !== false);
+
 export const projectTranslations: Record<string, { id: ProjectCopy }> = {
   'naga-cargo-indonesia': {
     id: {
@@ -473,9 +477,9 @@ export function getLocalizedProject(project: Project, locale: string): Project {
 }
 
 export function getProjectById(id: string): Project | undefined {
-  return projects.find(project => project.id === id);
+  return activeProjects.find(project => project.id === id);
 }
 
 export function getAllProjectIds(): string[] {
-  return projects.map(project => project.id);
+  return activeProjects.map(project => project.id);
 }

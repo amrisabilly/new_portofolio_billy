@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useLocale, useTranslations } from 'next-intl';
 import Container from '../ui/Container';
-import { getLocalizedProject, projects } from '@/app/data/projects';
+import { activeProjects, getLocalizedProject } from '@/app/data/projects';
 import {
   EASE_SMOOTH,
   FadeInView,
@@ -31,7 +31,7 @@ export default function Projects() {
   });
   const bgParallaxY = useTransform(scrollYProgress, [0, 1], [-24, allowParallax ? 24 : -24]);
 
-  const localizedProjects = projects.map((project) => getLocalizedProject(project, locale));
+  const localizedProjects = activeProjects.map((project) => getLocalizedProject(project, locale));
   const featured = localizedProjects[selectedIdx] ?? localizedProjects[0];
   const gridProjects = showAll ? localizedProjects : localizedProjects.slice(0, 4);
 

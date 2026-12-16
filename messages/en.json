@@ -25,7 +25,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "role": "Software Developer",
+    "role": "Fullstack Developer",
     "location": "Yogyakarta, Indonesia",
     "tagline": "I design and build responsive web and mobile applications with clean architecture, business clarity, and dependable performance.",
     "scroll": "Scroll"

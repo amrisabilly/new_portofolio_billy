@@ -69,7 +69,7 @@ export default function Navbar() {
                   useHeroOverlay ? 'text-white/90' : 'text-[#2563EB]'
                 }`}
               >
-                Software Developer
+                Fullstack Developer
               </span>
             </span>
           </Link>
