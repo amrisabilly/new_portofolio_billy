@@ -94,11 +94,11 @@
     "jobs": {
       "naga": {
         "role": "Fullstack Developer",
-        "company": "Naga Cargo",
+        "company": "Courier Delivery Tracking System",
         "period": "2025 - Present",
-        "description": "Developing end-to-end solutions for cargo management system, handling both web and mobile application development.",
-        "achievement1": "Built cargo management website",
-        "achievement2": "Developed mobile application",
+        "description": "Developing a package delivery tracking system through a courier app and web dashboard.",
+        "achievement1": "Built a web dashboard for package tracking",
+        "achievement2": "Developed a mobile app for couriers",
         "achievement3": "Implemented full-stack solutions"
       },
       "berbinar": {

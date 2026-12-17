@@ -6,7 +6,7 @@ import { FadeInView } from '../ui/MotionPrimitives';
 import Container from '../ui/Container';
 
 const trustedOrganizations = [
-  { name: 'Naga Cargo (JNE Cargo)', type: 'Logistics' },
+  { name: 'Courier Tracking System', type: 'Project' },
   { name: 'PT Berbinar Insightful', type: 'Psychology Tech' },
   { name: 'Himasisfo UPNYK', type: 'Community' },
   { name: 'UPN Veteran Yogyakarta', type: 'Academic' },

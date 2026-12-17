@@ -9,7 +9,7 @@ import { EASE_SMOOTH, FadeInView, SectionPillBadge } from '../ui/MotionPrimitive
 const experiences = [
   {
     key: 'naga',
-    shortLabel: 'Naga Cargo',
+    shortLabel: 'Courier Tracking',
     achievements: ['achievement1', 'achievement2', 'achievement3'],
     technologies: ['Flutter', 'Dart', 'Laravel', 'REST API', 'MySQL'],
   },

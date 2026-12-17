@@ -94,11 +94,11 @@
     "jobs": {
       "naga": {
         "role": "Fullstack Developer",
-        "company": "Naga Cargo",
+        "company": "Sistem Pelacakan Pengiriman Kurir",
         "period": "2025 - Sekarang",
-        "description": "Mengembangkan solusi end-to-end untuk sistem manajemen kargo, mencakup pengembangan aplikasi web dan mobile.",
-        "achievement1": "Membangun website manajemen kargo",
-        "achievement2": "Mengembangkan aplikasi mobile",
+        "description": "Mengembangkan sistem pelacakan pengiriman barang melalui aplikasi kurir dan dashboard web.",
+        "achievement1": "Membangun dashboard web untuk pelacakan barang",
+        "achievement2": "Mengembangkan aplikasi mobile untuk kurir",
         "achievement3": "Menerapkan solusi full-stack"
       },
       "berbinar": {
